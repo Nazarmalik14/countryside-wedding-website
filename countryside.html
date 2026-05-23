@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isabella & Oliver | Luxury Estate Wedding</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #F6F1E8;
+      --linen: #EFE7DA;
+      --stone: #D8CEC0;
+      --sage: #7A826A;
+      --eucalyptus: #8E9B84;
+      --moss: #4F5A47;
+      --gold: #B89B72;
+      --champagne: #D6C2A1;
+      --espresso: #ededed;
+      --espresso-dark: #2B2621;
+      --charcoal: #3E3933;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+    }
+    h1, h2, h3, h4 {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--espresso-dark);
+      letter-spacing: 0.02em;
+    }
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(27,22,18,0.7) 0%, rgba(27,22,18,0.5) 45%, rgba(246,241,232,0.12) 100%);
+    }
+    .hero-title { text-shadow: 0 18px 40px rgba(0,0,0,0.55); }
+    .heading-light { color: #ededed; }
+    .heading-light-white h1, .heading-light-white h2 { color: #ededed !important; }
+    .hero-video {
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.12); }
+    }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+    .fade-up.in-view { opacity: 1; transform: translateY(0); }
+    .nav-glass {
+      background: rgba(246, 241, 232, 0.82);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(79, 90, 71, 0.08);
+    }
+    #navbar .nav-link, #navbar .nav-brand, #navbar .nav-toggle { color: rgba(255,255,255,0.92); transition: color 0.4s ease; }
+    #navbar.nav-scrolled .nav-link, #navbar.nav-scrolled .nav-brand, #navbar.nav-scrolled .nav-toggle { color: var(--espresso-dark); }
+    #navbar.nav-scrolled .nav-logo { stroke: var(--espresso-dark); }
+    .section-padding { padding: 5.5rem 1.5rem; }
+    .card-lux {
+      background: rgba(246, 241, 232, 0.8);
+      border: 1px solid rgba(214, 194, 161, 0.4);
+      box-shadow: 0 24px 50px rgba(62, 57, 51, 0.08);
+    }
+    .hover-lift { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(62, 57, 51, 0.12); }
+    .timeline-line {
+      background: linear-gradient(180deg, rgba(184,155,114,0) 0%, rgba(184,155,114,0.65) 20%, rgba(184,155,114,0.65) 80%, rgba(184,155,114,0) 100%);
+    }
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(43,38,33,0) 0%, rgba(43,38,33,0.4) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+    .gallery-item img { transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .lightbox {
+      background: rgba(27, 22, 18, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+    .accordion-item.active .accordion-content { max-height: 240px; }
+    .confetti span {
+      position: absolute;
+      width: 8px;
+      height: 12px;
+      background: rgba(184, 155, 114, 0.9);
+      opacity: 0;
+      animation: confetti 2.6s ease forwards;
+      border-radius: 999px;
+    }
+    @keyframes confetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(140px) rotate(40deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="nav-brand flex items-center gap-3">
+        <svg class="nav-logo w-8 h-8 transition-colors duration-500" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="26" cy="34" r="16" />
+          <circle cx="38" cy="30" r="16" />
+        </svg>
+        <div class="w-9 h-9 rounded-full border border-[color:var(--champagne)] flex items-center justify-center text-xs tracking-[0.3em]">I&O</div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-xs uppercase tracking-[0.3em]">Isabella</span>
+          <span class="text-xs uppercase tracking-[0.3em]">Oliver</span>
+        </div>
+      </div>
+      <div class="hidden md:flex gap-8 text-sm uppercase tracking-[0.2em]">
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#home">Home</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#story">Our Story</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#details">Wedding Details</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#timeline">Timeline</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#gallery">Gallery</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#rsvp">RSVP</a>
+        <a class="nav-link hover:text-[color:var(--gold)] transition" href="#faq">FAQ</a>
+      </div>
+      <button class="md:hidden nav-toggle" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Menu</button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-[color:var(--ivory)] border-t border-[color:var(--stone)] px-6 pb-6 flex flex-col gap-4 text-sm uppercase tracking-[0.2em] text-[color:var(--espresso-dark)]">
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#details">Wedding Details</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <section id="home" class="relative min-h-screen flex items-center justify-center text-center text-white overflow-hidden">
+    <video class="absolute inset-0 w-full h-full object-cover hero-video" autoplay muted loop playsinline poster="https://images.pexels.com/videos/20212128/aerial-arrangement-banquet-blue-20212128.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600">
+      <source src="https://videos.pexels.com/video-files/20212128/20212128-uhd_3840_2160_30fps.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="relative z-10 max-w-4xl px-6">
+      <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--champagne)]">Countryside Estate Wedding</p>
+      <div class="heading-light-white">
+        <h1 class="hero-title mt-5 text-5xl md:text-7xl font-semibold leading-tight">Isabella & Oliver</h1>
+      </div>
+      <p class="mt-4 text-lg md:text-xl text-[color:var(--linen)]">September 12, 2026 · Villa Aurelia, Tuscany</p>
+      <p class="mt-6 text-base md:text-lg text-[color:var(--linen)] max-w-2xl mx-auto">A cinematic celebration of quiet devotion, golden vineyards, and forever light.</p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#rsvp" class="px-8 py-3 bg-[color:var(--champagne)] text-[color:var(--espresso-dark)] uppercase tracking-[0.2em] text-xs rounded-full hover:opacity-90 transition">RSVP</a>
+        <a href="#story" class="px-8 py-3 border border-[color:var(--champagne)] text-[color:var(--linen)] uppercase tracking-[0.2em] text-xs rounded-full hover:bg-[color:var(--champagne)] hover:text-[color:var(--espresso-dark)] transition">Our Story</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm tracking-[0.2em] uppercase">
+        <div>
+          <div id="days" class="text-3xl font-semibold">0</div>
+          <div>Days</div>
+        </div>
+        <div>
+          <div id="hours" class="text-3xl font-semibold">0</div>
+          <div>Hours</div>
+        </div>
+        <div>
+          <div id="minutes" class="text-3xl font-semibold">0</div>
+          <div>Minutes</div>
+        </div>
+        <div>
+          <div id="seconds" class="text-3xl font-semibold">0</div>
+          <div>Seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="section-padding bg-[color:var(--linen)]">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">Our Story</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">A love written in soft light</h2>
+        <p class="mt-6 text-base leading-relaxed text-[color:var(--charcoal)]">They met on a misty autumn morning in the hills of Oxfordshire, both hiding in the library from the rain. What began as a shared umbrella became slow Sundays, handwritten notes, and a quiet promise to never rush the story.</p>
+        <p class="mt-4 text-base leading-relaxed">Oliver proposed at golden hour in a private vineyard in Tuscany, the sky a watercolor of peach and rose. Isabella said yes before the sun dipped below the estate’s cypress horizon.</p>
+        <p class="mt-4 text-base leading-relaxed">Their wedding will feel like a weekend in a timeless estate—warm stone, candlelit gardens, and the most elegant toast to a life of devotion.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4 fade-up">
+        <img class="rounded-3xl h-64 w-full object-cover" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80" alt="Couple story">
+        <img class="rounded-3xl h-64 w-full object-cover mt-8" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Vineyard">
+        <img class="rounded-3xl h-64 w-full object-cover col-span-2" src="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?auto=format&fit=crop&w=1200&q=80" alt="Estate">
+      </div>
+    </div>
+  </section>
+
+  <section id="details" class="section-padding">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">Wedding Details</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">A weekend of timeless celebration</h2>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Ceremony</h3>
+          <p class="mt-3 text-sm leading-relaxed">4:00 PM · Garden Terrace</p>
+          <p class="mt-2 text-sm">An intimate vow exchange overlooking the vineyards.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Reception</h3>
+          <p class="mt-3 text-sm leading-relaxed">6:00 PM · Glass Pavilion</p>
+          <p class="mt-2 text-sm">Candlelit dinner with estate-grown wines.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Venue</h3>
+          <p class="mt-3 text-sm leading-relaxed">Villa Aurelia Estate</p>
+          <p class="mt-2 text-sm">San Gimignano, Tuscany, Italy</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Dress Code</h3>
+          <p class="mt-3 text-sm leading-relaxed">Black Tie Optional</p>
+          <p class="mt-2 text-sm">Soft neutrals & elegant silhouettes encouraged.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Date & Time</h3>
+          <p class="mt-3 text-sm leading-relaxed">Saturday, September 12, 2026</p>
+          <p class="mt-2 text-sm">Weekend welcome soirée on Friday.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Welcome Toast</h3>
+          <p class="mt-3 text-sm leading-relaxed">Friday, 7:30 PM</p>
+          <p class="mt-2 text-sm">Aperitivo on the west lawn.</p>
+        </div>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 gap-8 items-center">
+        <div class="fade-up">
+          <h3 class="text-3xl">Estate Location</h3>
+          <p class="mt-4 text-sm leading-relaxed">Villa Aurelia sits atop a hill surrounded by olive groves and golden vineyards, 20 minutes from San Gimignano.</p>
+        </div>
+        <iframe class="w-full h-80 rounded-3xl border border-[color:var(--stone)] fade-up" src="https://maps.google.com/maps?q=San%20Gimignano%20Tuscany&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" class="section-padding bg-[color:var(--linen)]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">Event Timeline</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">A graceful progression</h2>
+      </div>
+      <div class="mt-12 relative">
+        <div class="timeline-line absolute left-6 top-0 bottom-0 w-1 rounded-full"></div>
+        <div class="space-y-10">
+          <div class="flex gap-6 items-start fade-up">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--champagne)] flex items-center justify-center text-[color:var(--espresso-dark)]">1</div>
+            <div class="card-lux p-6 rounded-3xl flex-1">
+              <h3 class="text-2xl">Ceremony</h3>
+              <p class="mt-2 text-sm">4:00 PM · Garden Terrace vows and string quartet.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start fade-up">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--champagne)] flex items-center justify-center text-[color:var(--espresso-dark)]">2</div>
+            <div class="card-lux p-6 rounded-3xl flex-1">
+              <h3 class="text-2xl">Cocktail Hour</h3>
+              <p class="mt-2 text-sm">5:00 PM · Sunset aperitivo by the olive grove.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start fade-up">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--champagne)] flex items-center justify-center text-[color:var(--espresso-dark)]">3</div>
+            <div class="card-lux p-6 rounded-3xl flex-1">
+              <h3 class="text-2xl">Dinner</h3>
+              <p class="mt-2 text-sm">6:30 PM · Estate seasonal tasting menu.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start fade-up">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--champagne)] flex items-center justify-center text-[color:var(--espresso-dark)]">4</div>
+            <div class="card-lux p-6 rounded-3xl flex-1">
+              <h3 class="text-2xl">Dancing</h3>
+              <p class="mt-2 text-sm">8:30 PM · Live jazz and curated vinyl set.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 items-start fade-up">
+            <div class="w-12 h-12 rounded-full bg-[color:var(--champagne)] flex items-center justify-center text-[color:var(--espresso-dark)]">5</div>
+            <div class="card-lux p-6 rounded-3xl flex-1">
+              <h3 class="text-2xl">After Party</h3>
+              <p class="mt-2 text-sm">11:00 PM · Fireside lounge & midnight desserts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section-padding">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">Gallery</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">Editorial moments</h2>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80">
+          <img class="w-full h-72 object-cover" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80" alt="Gallery">
+        </button>
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?auto=format&fit=crop&w=1600&q=80">
+          <img class="w-full h-72 object-cover" src="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?auto=format&fit=crop&w=800&q=80" alt="Gallery">
+        </button>
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=1600">
+          <img class="w-full h-72 object-cover" src="https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gallery">
+        </button>
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1600&q=80">
+          <img class="w-full h-72 object-cover" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80" alt="Gallery">
+        </button>
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80">
+          <img class="w-full h-72 object-cover" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Gallery">
+        </button>
+        <button class="gallery-item relative rounded-3xl overflow-hidden" data-lightbox="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=80">
+          <img class="w-full h-72 object-cover" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" alt="Gallery">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="travel" class="section-padding bg-[color:var(--linen)]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">Travel & Accommodations</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">Arrive in ease</h2>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Hotel Aurelia</h3>
+          <p class="mt-2 text-sm">Luxury estate suites, 5 minutes from the venue.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Villa Lucia</h3>
+          <p class="mt-2 text-sm">Charming boutique villas with vineyard views.</p>
+        </div>
+        <div class="card-lux p-6 rounded-3xl hover-lift fade-up">
+          <h3 class="text-2xl">Farmhouse Retreats</h3>
+          <p class="mt-2 text-sm">Curated countryside stays for families.</p>
+        </div>
+      </div>
+      <div class="mt-10 grid md:grid-cols-2 gap-8 fade-up">
+        <div>
+          <h3 class="text-2xl">Transportation</h3>
+          <p class="mt-3 text-sm">Shuttle service will run from San Gimignano to the estate every 30 minutes from 2:00 PM.</p>
+        </div>
+        <div>
+          <h3 class="text-2xl">Nearest Airport</h3>
+          <p class="mt-3 text-sm">Florence (FLR) · 1.5 hours drive. Private car service available upon request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="section-padding">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">RSVP</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">Your presence is our gift</h2>
+      </div>
+      <div class="mt-10 card-lux rounded-[2.5rem] p-8 md:p-12 fade-up relative overflow-hidden">
+        <form id="rsvp-form" class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="text-xs uppercase tracking-[0.3em]">Full Name</label>
+            <input class="mt-2 w-full p-3 rounded-2xl bg-white/70 border border-[color:var(--stone)]" type="text" required />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.3em]">Attendance</label>
+            <select class="mt-2 w-full p-3 rounded-2xl bg-white/70 border border-[color:var(--stone)]" required>
+              <option>Joyfully Accepts</option>
+              <option>Regretfully Declines</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.3em]">Meal Selection</label>
+            <select class="mt-2 w-full p-3 rounded-2xl bg-white/70 border border-[color:var(--stone)]">
+              <option>Estate Herb Chicken</option>
+              <option>Wild Mushroom Risotto</option>
+              <option>Seared Sea Bass</option>
+              <option>Vegetarian Garden Gnocchi</option>
+              <option>Vegan Roasted Cauliflower</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.3em]">Song Request</label>
+            <input class="mt-2 w-full p-3 rounded-2xl bg-white/70 border border-[color:var(--stone)]" type="text" placeholder="A song that feels like us" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-xs uppercase tracking-[0.3em]">Message</label>
+            <textarea class="mt-2 w-full p-3 rounded-2xl bg-white/70 border border-[color:var(--stone)]" rows="4" placeholder="Share a note for the couple"></textarea>
+          </div>
+          <div class="md:col-span-2 flex items-center justify-between gap-4">
+            <button type="submit" class="px-8 py-3 bg-[color:var(--gold)] text-white uppercase tracking-[0.2em] text-xs rounded-full hover:opacity-90 transition">Send RSVP</button>
+            <p id="rsvp-status" class="text-sm text-[color:var(--moss)]"></p>
+          </div>
+        </form>
+        <div id="confetti" class="confetti absolute inset-0 pointer-events-none"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-padding bg-[color:var(--linen)]">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center fade-up">
+        <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">FAQ</p>
+        <h2 class="mt-4 text-4xl md:text-5xl">Guided details</h2>
+      </div>
+      <div class="mt-10 space-y-4">
+        <div class="accordion-item card-lux rounded-3xl p-6 fade-up">
+          <button class="accordion-toggle w-full flex justify-between items-center text-left">
+            <span class="text-lg">What is the dress code?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content mt-4 text-sm">Black tie optional with soft neutral tones. Please avoid stark black.</div>
+        </div>
+        <div class="accordion-item card-lux rounded-3xl p-6 fade-up">
+          <button class="accordion-toggle w-full flex justify-between items-center text-left">
+            <span class="text-lg">Is there parking on-site?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content mt-4 text-sm">Complimentary valet parking is available at the estate entrance.</div>
+        </div>
+        <div class="accordion-item card-lux rounded-3xl p-6 fade-up">
+          <button class="accordion-toggle w-full flex justify-between items-center text-left">
+            <span class="text-lg">Are children invited?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content mt-4 text-sm">We adore your little ones, but the weekend will be adults only.</div>
+        </div>
+        <div class="accordion-item card-lux rounded-3xl p-6 fade-up">
+          <button class="accordion-toggle w-full flex justify-between items-center text-left">
+            <span class="text-lg">What about gifts?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content mt-4 text-sm">Your presence is our gift. A honeymoon fund will be shared in the invitation.</div>
+        </div>
+        <div class="accordion-item card-lux rounded-3xl p-6 fade-up">
+          <button class="accordion-toggle w-full flex justify-between items-center text-left">
+            <span class="text-lg">Where should we stay?</span>
+            <span>+</span>
+          </button>
+          <div class="accordion-content mt-4 text-sm">We recommend Hotel Aurelia or Villa Lucia for curated transportation access.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding relative text-white overflow-hidden">
+    <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" alt="Closing">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center fade-up">
+      <p class="text-xs uppercase tracking-[0.4em] text-[color:var(--champagne)]">We cannot wait to celebrate with you</p>
+      <div class="heading-light-white">
+        <h2 class="mt-4 text-4xl md:text-6xl">Forever begins in the golden hills</h2>
+        <div class="mt-6 text-xl tracking-[0.3em]">Isabella & Oliver</div>
+      </div>
+      <p class="mt-4 text-lg text-[color:var(--linen)]">Thank you for sharing in our most intimate chapter.</p>
+    </div>
+  </section>
+
+  <footer class="py-10 bg-[color:var(--ivory)] text-center text-sm text-[color:var(--charcoal)]">
+    <div class="flex justify-center gap-6 mb-4">
+      <a class="hover:text-[color:var(--gold)]" href="#">Instagram</a>
+      <a class="hover:text-[color:var(--gold)]" href="#">Pinterest</a>
+      <a class="hover:text-[color:var(--gold)]" href="#">Vimeo</a>
+    </div>
+    <p>Made with Love · © 2026 Isabella & Oliver</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox fixed inset-0 hidden items-center justify-center z-50">
+    <button id="lightbox-close" class="absolute top-8 right-8 text-white text-2xl">×</button>
+    <img id="lightbox-img" class="max-h-[80vh] max-w-[90vw] rounded-3xl" src="" alt="Lightbox">
+  </div>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 40;
+      navbar.classList.toggle('nav-glass', scrolled);
+      navbar.classList.toggle('nav-scrolled', scrolled);
+    });
+
+    const revealEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    revealEls.forEach(el => observer.observe(el));
+
+    const targetDate = new Date('September 12, 2026 16:00:00').getTime();
+    const countdown = () => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      const days = Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24)));
+      const hours = Math.max(0, Math.floor((distance / (1000 * 60 * 60)) % 24));
+      const minutes = Math.max(0, Math.floor((distance / (1000 * 60)) % 60));
+      const seconds = Math.max(0, Math.floor((distance / 1000) % 60));
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+    };
+    countdown();
+    setInterval(countdown, 1000);
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('[data-lightbox]').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.lightbox;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    });
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    });
+
+    document.querySelectorAll('.accordion-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.parentElement;
+        item.classList.toggle('active');
+        toggle.lastElementChild.textContent = item.classList.contains('active') ? '−' : '+';
+      });
+    });
+
+    const form = document.getElementById('rsvp-form');
+    const status = document.getElementById('rsvp-status');
+    const confetti = document.getElementById('confetti');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent = 'Thank you for your RSVP — we cannot wait to celebrate with you.';
+      confetti.innerHTML = '';
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement('span');
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.top = Math.random() * 20 + '%';
+        piece.style.background = i % 2 === 0 ? 'rgba(184,155,114,0.9)' : 'rgba(214,194,161,0.9)';
+        piece.style.animationDelay = (i * 0.05) + 's';
+        confetti.appendChild(piece);
+      }
+      setTimeout(() => { confetti.innerHTML = ''; }, 3000);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
